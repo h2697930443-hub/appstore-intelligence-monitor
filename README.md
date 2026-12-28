@@ -36,17 +36,37 @@ flowchart LR
 
 ---
 
-## 3. Repository Structure
+## 3. Reproduce Tests Locally (Zero External Dependencies)
+
+```bash
+git clone https://github.com/h2697930443-hub/appstore-intelligence-monitor.git
+cd appstore-intelligence-monitor
+PYTHONPATH=src python3 -m unittest discover -s tests
+```
+
+Verified on Python 3.15 (`Ran 77 tests in 2.08s — OK`) using offline public HTML/JSON fixtures under `fixtures/`.
+
+---
+
+## 4. Repository Structure
 
 ```text
 appstore-intelligence-monitor/
 ├── README.md                      # English documentation
 ├── README.zh-CN.md                # Chinese documentation
+├── config/
+│   └── books.json                 # Sample crawl config for books adapter tests
+├── fixtures/                      # Offline public HTML/JSON fixtures for CI & buyers
+├── tests/                         # 8 unittest suites (77/77 passing)
 └── src/
     ├── run_collect.py             # Main collection runner & telemetry
+    ├── core/                      # Engine, retry, guard, health, store, reporting
     └── adapters/
         ├── base.py                # Base Adapter contract & ParseError
         ├── apps.py                # Top-chart rankings scraper
         ├── appdetail.py           # App metadata & version-change parser
-        └── appreviews.py          # Rank-prioritized 10-page RSS review crawler
+        ├── appreviews.py          # Rank-prioritized 10-page RSS review crawler
+        ├── books.py               # Reference books.toscrape.com adapter
+        ├── listing.py             # Generic listing adapter
+        └── jsonapi.py             # Generic JSON API adapter
 ```

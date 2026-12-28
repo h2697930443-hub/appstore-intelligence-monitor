@@ -1,0 +1,9 @@
+{
+  "name": "books",
+  "url_template": "https://books.toscrape.com/catalogue/page-{page}.html",
+  "pages": [1, 2, 3],
+  "delay": [0.8, 2.0],
+  "retries": 3,
+  "timeout": 20,
+  "proxies": []
+}
